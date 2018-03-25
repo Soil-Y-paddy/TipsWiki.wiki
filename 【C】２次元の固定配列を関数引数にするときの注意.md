@@ -173,4 +173,14 @@ char [][]　→　char *
 元の `char[5][6]`　を `int[8]` 程度の配列に詰め直した形である
 
 # 対策
-データ
+データ構造がわかれば、後はそれに合わせて関数の引数を決め直すか、関数の引数に合わせて別の変数に詰め直すかします。
+
+## 関数の引数を変更する
+
+
+
+## 関数の引数に合わせて詰め直す
+
+https://qiita.com/raccy/items/bfcb62086c5f027d57b6
+http://murakan.cocolog-nifty.com/blog/2011/08/cc-b731.html
+https://qiita.com/Hiraku/items/babed27bc1d750c2e12d
