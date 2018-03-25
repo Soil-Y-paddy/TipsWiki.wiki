@@ -1,7 +1,7 @@
 # ２次元固定配列
 
 ```C
-#define HEIGHt 5 //２次元配列の行の個数
+#define HEIGHT 5 //２次元配列の行の個数
 #define WIDTH 6 //2次元配列の列の個数
 typedef int BASE_TYPE;
 
@@ -10,5 +10,51 @@ BASE_TYPE Array[HEIGHT][WIDTH];
 2次元固定配列は上記`Array`のようなデータ型。
 ![2次元配列](image/array.png)
 
-上図は２次元配列のイメージ。０行０列から始まり、Height-1 行 Width-1 列まで、Width * Height 個データを格納できる。
+上図は２次元配列のイメージ。０行０列から始まり、Height-1 行 Width-1 列まで、Width * Height 個データを格納できる。<br>
 一つ一つデータの型は、BASE_TYPEで宣言している。（特にtypedefする必要はなく、今回の例だと、いきなり`int Array[HEIGHT][WIDTH]`としてもよい。)
+
+
+
+#問題のコード
+```C
+#include <stdio.h>
+#define HEIGHT 5 //２次元配列の行の個数
+#define WIDTH 6 //2次元配列の列の個数
+typedef char BASE_TYPE;
+BASE_TYPE Array[ HEIGHT ][ WIDTH ] = {
+	"ABCDE",
+	"FGHIJ",
+	"KLMNO",
+	"PQRST",
+	"UVWXY",
+};
+
+// このコードではうまくいかない。
+void TestFunc( BASE_TYPE **p_aryArray, int p_nHeight, int p_nWidth )
+{
+	//２次元配列を処理する
+}
+
+int main( void )
+{
+	//TestFunc( Array, HEIGHT, WIDTH ); // このコードではうまくいかない。
+	for ( int nLen = 0; nLen < HEIGHT; nLen++ )
+	{
+		printf( "%s\n", Array[ nLen ] );
+	}
+	return 0;
+}
+```
+![文字列配列](image/strArray.png)
+
+２次元固定配列を何も考えずに、２次元ポインタ型の関数に入れると、うまくいかない。そして、例のように文字列配列にして使うとどツボにハマってしまう。
+
+なお、最近のコンパイラの場合、コンパイル時に`TestFunc( Array );`の部分がエラーや警告ではねてくれる
+```
+重大度レベル	コード	説明	プロジェクト	ファイル	行	抑制状態
+エラー (アクティブ)	E0167	型 "char (*)[6]" の引数は型 "char **" のパラメーターと互換性がありません
+```
+重用なのは、２次元固定配列は２次元ポインタ型ではないということである。
+
+# ２次元固定配列の正体
+
