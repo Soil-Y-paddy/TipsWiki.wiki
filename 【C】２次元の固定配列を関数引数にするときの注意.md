@@ -38,6 +38,7 @@ void TestFunc( BASE_TYPE **p_aryArray, int p_nHeight, int p_nWidth )
 int main( void )
 {
 	//TestFunc( Array, HEIGHT, WIDTH ); // このコードではうまくいかない。
+        // このループは意図通り実行される。
 	for ( int nLen = 0; nLen < HEIGHT; nLen++ )
 	{
 		printf( "%s\n", Array[ nLen ] );
@@ -45,8 +46,6 @@ int main( void )
 	return 0;
 }
 ```
-![文字列配列](image/strArray.png)
-
 ２次元固定配列を何も考えずに、２次元ポインタ型の関数に入れると、うまくいかない。そして、例のように文字列配列にして使うとどツボにハマってしまう。
 
 なお、最近のコンパイラの場合、コンパイル時に`TestFunc( Array );`の部分がエラーや警告ではねてくれる
@@ -55,6 +54,13 @@ int main( void )
 エラー (アクティブ)	E0167	型 "char (*)[6]" の引数は型 "char **" のパラメーターと互換性がありません
 ```
 重用なのは、２次元固定配列は２次元ポインタ型ではないということである。
+
+## 文字列配列
+
+少し話がそれるので、小段落で文字列配列を解説する。
+![文字列配列](image/strArray.png)
+文字列の正体は１次元の文字(Char)配列である。よって文字列配列は、char型の２次元配列になる。<br>
+配列の文字列一つを取り出すときは ` Array[0] `とすれば、0行目の0文字目のポインタが返ってくる仕掛けである。
 
 # ２次元固定配列の正体
 
